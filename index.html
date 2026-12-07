@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="캐치! 한글핑">
+    <title>캐치! 한글핑 — 로미와 티니핑 한글 놀이</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #FFF5FA;
+        font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        -webkit-user-select: none;
+        user-select: none;
+        touch-action: none;
+      }
+      .stage-wrap {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #canvas, #loadingCanvas {
+        max-width: 100vw;
+        max-height: 100vh;
+        width: auto;
+        height: auto;
+        border-radius: 18px;
+        box-shadow: 0 12px 32px rgba(255, 92, 158, 0.2);
+        touch-action: none;
+      }
+      #canvas {
+        visibility: hidden;
+      }
+      .fs-btn {
+        position: fixed;
+        right: 14px;
+        bottom: 14px;
+        z-index: 20;
+        border: none;
+        border-radius: 999px;
+        padding: 10px 16px;
+        background: #FF5C9E;
+        color: #fff;
+        font-weight: 800;
+        font-size: 13px;
+        box-shadow: 0 6px 16px rgba(255, 92, 158, 0.35);
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage-wrap">
+      <canvas id="loadingCanvas" oncontextmenu="event.preventDefault()" width="1024" height="768"></canvas>
+      <canvas id="canvas" oncontextmenu="event.preventDefault()" width="1024" height="768"></canvas>
+    </div>
+    <button class="fs-btn" onclick="goFullScreen();" type="button">⛶ 전체 화면</button>
+
+    <script type="text/javascript">
+      function goFullScreen() {
+        var canvas = document.getElementById("canvas");
+        if (canvas.requestFullscreen) canvas.requestFullscreen();
+        else if (canvas.webkitRequestFullscreen) canvas.webkitRequestFullscreen();
+        else if (canvas.mozRequestFullScreen) canvas.mozRequestFullScreen();
+      }
+      function FullScreenHook() {
+        var canvas = document.getElementById("canvas");
+        canvas.width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+        canvas.height = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
+      }
+
+      var loadingContext = document.getElementById('loadingCanvas').getContext('2d');
+      function drawLoadingText(text) {
+        var canvas = loadingContext.canvas;
+        loadingContext.fillStyle = "#FFF0F7";
+        loadingContext.fillRect(0, 0, canvas.width, canvas.height);
+
+        loadingContext.font = 'bold 42px "Apple SD Gothic Neo", sans-serif';
+        loadingContext.textAlign = 'center';
+        loadingContext.fillStyle = "#E83E84";
+        loadingContext.fillText("💖 캐치! 한글핑 ✨", canvas.width / 2, canvas.height / 2 - 48);
+
+        loadingContext.font = 'bold 24px "Apple SD Gothic Neo", sans-serif';
+        loadingContext.fillStyle = "#6F5B7D";
+        loadingContext.fillText("로미와 티니핑을 불러오는 중...", canvas.width / 2, canvas.height / 2 + 10);
+
+        loadingContext.font = '18px sans-serif';
+        loadingContext.fillStyle = "#A592B3";
+        loadingContext.fillText(text, canvas.width / 2, canvas.height / 2 + 56);
+      }
+
+      window.onload = function () { window.focus(); };
+      window.onclick = function () { window.focus(); };
+
+      window.addEventListener("keydown", function(e) {
+        if ([32, 37, 38, 39, 40].indexOf(e.keyCode) > -1) {
+          e.preventDefault();
+        }
+      }, false);
+
+      var Module = {
+        arguments: ["./game.love"],
+        INITIAL_MEMORY: 67108864,
+        printErr: console.error.bind(console),
+        canvas: (function() {
+          var canvas = document.getElementById('canvas');
+          canvas.addEventListener("webglcontextlost", function(e) {
+            alert('WebGL 컨텍스트가 끊어졌습니다. 페이지를 새로고침해 주세요.');
+            e.preventDefault();
+          }, false);
+          return canvas;
+        })(),
+        setStatus: function(text) {
+          if (text) {
+            drawLoadingText(text);
+          } else if (Module.remainingDependencies === 0) {
+            document.getElementById('loadingCanvas').style.display = 'none';
+            document.getElementById('canvas').style.visibility = 'visible';
+          }
+        },
+        totalDependencies: 0,
+        remainingDependencies: 0,
+        monitorRunDependencies: function(left) {
+          this.remainingDependencies = left;
+          this.totalDependencies = Math.max(this.totalDependencies, left);
+          Module.setStatus(left ? '준비 중... (' + (this.totalDependencies - left) + '/' + this.totalDependencies + ')' : '로딩 완료!');
+        }
+      };
+      Module.setStatus('다운로드 중...');
+      window.onerror = function() {
+        Module.setStatus('오류가 발생했습니다. 새로고침해 주세요.');
+      };
+
+      var applicationLoad = function() {
+        Love(Module);
+      };
+    </script>
+    <script type="text/javascript" src="game.js"></script>
+    <script async type="text/javascript" src="love.js" onload="applicationLoad(this)"></script>
+  </body>
+</html>
