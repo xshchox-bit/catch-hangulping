@@ -10,6 +10,7 @@ local DrawChars = require("src.graphics.draw_chars")
 
 local Scenes = {
     home      = require("src.scenes.home"),
+    dungeon   = require("src.scenes.dungeon"),
     puzzle    = require("src.scenes.puzzle"),
     trace     = require("src.scenes.trace"),
     transform = require("src.scenes.transform"),
@@ -209,5 +210,7 @@ function love.keypressed(key)
         if currentSceneName ~= "home" then
             switchScene("home")
         end
+    elseif currentScene.keypressed then
+        currentScene.keypressed(key, switchScene)
     end
 end

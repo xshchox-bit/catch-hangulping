@@ -12,9 +12,9 @@ local buttons = {}
 
 local function buildButtons()
     buttons = {
-        transform = { x = 350, y = 266, w = 230, h = 54, r = 18 },
-        dex       = { x = 594, y = 266, w = 180, h = 54, r = 18 },
-        catchNow  = { x = 788, y = 266, w = 180, h = 54, r = 18 },
+        dungeon   = { x = 350, y = 266, w = 210, h = 54, r = 18 },
+        transform = { x = 572, y = 266, w = 200, h = 54, r = 18 },
+        catchNow  = { x = 784, y = 266, w = 184, h = 54, r = 18 },
 
         -- Stage 1
         s1_puzzle = { x = 46,  y = 556, w = 132, h = 62, r = 16 },
@@ -66,9 +66,9 @@ function M.draw(t)
     lg.printf("[" .. form.skillName .. "] " .. form.skillDesc, 350, 198, 610, "left")
 
     -- Action buttons inside Hero
-    local transLabel = State.data.transformed and "✨ 다른 프린세스 변신" or "✨ 프린세스 변신!"
+    UI.drawButton(buttons.dungeon, "🏰 마법 던전 모험!", UI.COLORS.lavender, UI.COLORS.white, UI.fonts.sm)
+    local transLabel = State.data.transformed and "✨ 변신 바꾸기" or "✨ 프린세스 변신!"
     UI.drawButton(buttons.transform, transLabel, UI.COLORS.pink, UI.COLORS.white, UI.fonts.sm)
-    UI.drawButton(buttons.dex, "💖 티니핑 도감", UI.COLORS.lavender, UI.COLORS.white, UI.fonts.sm)
 
     if nextLocked and State.data.catchGauge >= 3 then
         UI.drawButton(buttons.catchNow, "🎁 지금 캐치!", UI.COLORS.yellow, UI.COLORS.ink, UI.fonts.sm)
@@ -137,16 +137,16 @@ function M.draw(t)
 end
 
 function M.pointerpressed(x, y, switchScene)
-    if UI.hit(x, y, buttons.transform) then
+    if UI.hit(x, y, buttons.dungeon) then
+        Audio.play("sparkle")
+        switchScene("dungeon")
+    elseif UI.hit(x, y, buttons.transform) then
         Audio.play("sparkle")
         if State.data.transformed then
             switchScene("dex")
         else
             switchScene("transform", { partnerId = State.data.partnerId })
         end
-    elseif UI.hit(x, y, buttons.dex) then
-        Audio.play("pop")
-        switchScene("dex")
     elseif UI.hit(x, y, buttons.catchNow) and State.getNextLocked() and State.data.catchGauge >= 3 then
         Audio.play("charge")
         switchScene("catch")
