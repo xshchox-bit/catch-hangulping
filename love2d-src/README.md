@@ -20,18 +20,17 @@
 3. **티니핑 캐치 & 도감 드레스룸**
    - 별 3개를 모을 때마다 야생 티니핑이 등장해 하트 팩트로 캐치할 수 있고, 캐치 즉시 해당 프린세스 변신이 해금됩니다.
 4. **자체 내장 에셋**
-   - 한글 폰트(`assets/fonts/NanumSquareRoundB.ttf`), 투명 PNG 캐릭터 스프라이트 13종(`assets/images/*.png`), 프로시저럴 효과음(`src/audio.lua`) 모두 포함.
+   - 한글 폰트(`assets/fonts/NanumSquareRoundB.ttf`)
+   - 3D 티니핑 스타일 투명 PNG 캐릭터 13종(`assets/images/*.png`: 로미 + 프린세스 6종 + 로열 티니핑 6종)
+   - 제미나이 TTS 한국어 음성 31종(`assets/voices/*.ogg`) + 프로시저럴 효과음(`src/audio.lua`)
 
-## 실행 방법
+## 바로 플레이하기 (GitHub Pages)
+- https://xshchox-bit.github.io/catch-hangulping/ (아이패드 Safari에서 열고 **공유 → 홈 화면에 추가** 권장)
+
+## 로컬 실행 방법
 
 ### 1) PC / Mac (LÖVE 11.4 / 11.5)
-- [love2d.org](https://love2d.org/)에서 LÖVE를 설치한 뒤, 폴더를 실행하거나 패키징된 `catch-hangulping.love` 파일을 더블클릭하세요.
+- [love2d.org](https://love2d.org/)에서 LÖVE를 설치한 뒤 `catch-hangulping.love` 파일을 실행하세요.
 ```bash
-love catch-hangulping-love2d/
-# 또는
 love catch-hangulping.love
 ```
-
-### 2) 아이패드(iPad)에서 실행하기
-- **방법 A (앱으로 실행)**: LÖVE for iOS 소스 또는 iOS용 LÖVE 로더에 `catch-hangulping.love`를 넣어 실행 (터치 입력 및 4:3 비율 `1024x768` 최적화 완료).
-- **방법 B (웹 브라우저로 바로 실행)**: `love.js`로 `catch-hangulping.love`를 빌드해 GitHub Pages 등에 올리면 아이패드 Safari에서도 그대로 실행할 수 있습니다.
